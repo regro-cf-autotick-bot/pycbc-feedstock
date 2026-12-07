@@ -34,8 +34,6 @@ source:
     # skip regenerating the git_version_info
     # https://github.com/gwastro/pycbc/issues/3917
     - patches/0002-setup.py-don-t-generate-version-info-in-build.patch
-    # limit pytest to tests that don't need external data files
-    - patches/0003-ignore-tests-that-rely-on-external-data-files.patch
 
 build:
   number: 0

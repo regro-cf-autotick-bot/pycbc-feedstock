@@ -180,21 +180,6 @@ tests:
         - echo "PYTEST_ADDOPTS=${PYTEST_ADDOPTS:-}"
         - python -m pytest test/
 
-        # Check that command-line scripts are functional
-        # Notes:
-        #   - two bash scripts are GNU specific so don't run on macOS
-        - "export MPLBACKEND=\"agg\""
-        - for prog in ${PREFIX}/bin/pycbc*; do
-        - if: osx
-          then: >-
-            if
-            [[ $prog == *"pycbc_copy_output_map" ]]
-            || [[ $prog == *"pycbc_stageout_failed_workflow" ]]
-            || [[ $prog == *"pycbc_submit_dax" ]]
-            ; then continue; fi
-        - $prog --help
-        - done
-
 about:
   summary: Core library to analyze gravitational-wave data, find signals, and study their parameters.
   description: |

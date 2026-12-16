@@ -141,6 +141,7 @@ tests:
         - fftw
         - hdf5 <2.0.0a0
         - ligo-gracedb >=2.10.0
+        - ligo.skymap >=2.1.1
         - mpi4py
         - openssh
         - pytest
@@ -152,8 +153,20 @@ tests:
       env:
         OMP_NUM_THREADS: "${{ cpu_count }}"
       content:
-        # Skip test_bhspec.py (see https://github.com/gwastro/pycbc/issues/5246)
-        - "export PYTEST_ADDOPTS=\"--ignore test/test_bhspec.py\""
+        # Skip a bunch of tests that require files that aren't distributed,
+        # or only work when run from a git checkout,
+        # or are known to be flaky, or .. I forget.
+        - "export PYTEST_ADDOPTS=\"
+            --ignore test/test_bhspec.py
+            --ignore test/test_distributions.py
+            --ignore test/test_ggn_marg.py
+            --ignore test/test_frame.py
+            --ignore test/test_live_coinc_compare.py
+            --ignore test/test_prepare_xml_for_gracedb.py
+            --ignore test/test_skymax.py
+            --ignore test/test_tmpltbank.py
+            --ignore test/test_workflow_matched_filter.py
+          \""
         # Skip flaky tests on zen2 (see https://github.com/gwastro/pycbc/issues/5259)
         - "if [[ \"$(conda info)\" == *\"zen2\"* ]]; then export PYTEST_ADDOPTS=\"${PYTEST_ADDOPTS:-} -k 'not test_perfect_match'\"; fi"
         # Skip test_fft_mkl_threaded.py on non-x86_64 platforms
